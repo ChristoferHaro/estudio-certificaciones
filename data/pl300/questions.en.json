@@ -6356,6 +6356,108 @@
      "u": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts"
     }
    ]
+  },
+  "q331": {
+   "stem": "<p>You use Power BI Desktop to load data from a Microsoft SQL Server database. While waiting for the data to load, you receive the following error:</p><p><code>ERROR [08001] timeout expired</code></p><p>You need to resolve the error. What are two ways to achieve the goal? Each correct answer presents a complete solution.</p>",
+   "options": [
+    "Reduce the number of rows and columns returned by each query.",
+    "Split long running queries into subsets of columns and use Power Query to merge the queries.",
+    "Use Power Query to combine long running queries into one query.",
+    "Disable query folding on long running queries."
+   ],
+   "answer": {
+    "correct": "<p><strong>Correct answers:</strong></p><ul><li><strong>Option A:</strong> Reduce the number of rows and columns returned by each query.</li><li><strong>Option B:</strong> Split long running queries into subsets of columns and use Power Query to merge the queries.</li></ul><p><strong>Why it is correct:</strong> the timeout appears when a query takes longer than allowed. Asking for fewer rows and columns, or spreading the load across smaller queries that are merged afterwards, makes each query shorter and avoids the timeout.</p><ul><li class=\"docref\"><strong>Official documentation:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/power-query/connectors/sql-server\">SQL Server connector (command timeout) - Microsoft Learn</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/power-query/power-query-folding\">Power Query query folding - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Incorrect options:</strong></p><ul><li><strong>Option C — Use Power Query to combine long running queries into one query. — Why it is incorrect:</strong> combining the queries into one makes it even longer and worsens the timeout.</li><li><strong>Option D — Disable query folding on long running queries. — Why it is incorrect:</strong> query folding pushes the work to the server; disabling it forces Power Query to process more data and makes things worse.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "SQL Server connector (command timeout)",
+     "u": "https://learn.microsoft.com/en-us/power-query/connectors/sql-server"
+    },
+    {
+     "t": "Power Query query folding",
+     "u": "https://learn.microsoft.com/en-us/power-query/power-query-folding"
+    }
+   ]
+  },
+  "q332": {
+   "stem": "<p>Note: question from a series with the same scenario; each has a unique solution.</p><p>In Power Query Editor, the data profile shows the columns IoT GUID, IoT DateTime (e.g. 21/05/2022 18:59:25) and IoT ID. The IoT GUID and IoT ID columns are unique to each row in the query.</p><p>You need to analyze IoT events by the hour and day of the year, and the solution must improve dataset performance.</p><p><strong>Solution:</strong> You remove the IoT GUID column and retain the IoT ID column.</p><p>Does this meet the goal?</p>",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": {
+    "correct": "<p><strong>Correct answer:</strong></p><ul><li><strong>Option A:</strong> Yes</li></ul><p><strong>Why it is correct:</strong> the GUID is a long string unique in every row (maximum cardinality and lots of space), whereas IoT ID is a number that takes far less. Removing the GUID reduces model size without affecting the hour and day analysis, which relies on IoT DateTime.</p><blockquote><p>⚠️ <strong>Heads-up:</strong> 77% of the community votes “Yes” and 23% “No”: IoT DateTime is still an almost unique column, and the most effective solution in the series is splitting it into date and time (T2-50). Removing the GUID improves performance but does not fully solve cardinality. Check it against the linked documentation.</p></blockquote><ul><li class=\"docref\"><strong>Official documentation:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction\">Data reduction techniques for Import modeling - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Incorrect options:</strong></p><ul><li><strong>Option B — No — Why it is incorrect:</strong> it does meet the goal: it reduces model size.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Data reduction techniques for Import modeling",
+     "u": "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction"
+    }
+   ]
+  },
+  "q333": {
+   "stem": "<p>You have a Power BI model that contains a table named Employee with the following data.</p><table><thead><tr><th>Name</th><th>EmployeeID</th><th>ParentEmployeeID</th></tr></thead><tbody><tr><td>David</td><td>100</td><td>100</td></tr><tr><td>Simon</td><td>101</td><td>100</td></tr><tr><td>Wenanta</td><td>102</td><td>100</td></tr><tr><td>Conrad</td><td>103</td><td>101</td></tr><tr><td>Priyish</td><td>104</td><td>103</td></tr><tr><td>Sunil</td><td>105</td><td>103</td></tr><tr><td>Pavel</td><td>106</td><td>102</td></tr></tbody></table><p>Each employee has one manager, as shown in the ParentEmployeeID column. All reporting paths lead to the CEO at the top of the organizational hierarchy.</p><p>You need to create a calculated column that returns the count of levels from each employee to the CEO. Which DAX expression should you use?</p>",
+   "options": [
+    "<code>PATHLENGTH(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]))</code>",
+    "<code>PATHITEM(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1, INTEGER)</code>",
+    "<code>PATHCONTAINS(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1)</code>",
+    "<code>PATH(Employee[EmployeeID], Employee[ParentEmployeeID])</code>"
+   ],
+   "answer": {
+    "correct": "<p><strong>Correct answer:</strong></p><ul><li><strong>Option A:</strong> <code>PATHLENGTH(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]))</code></li></ul><p><strong>Why it is correct:</strong> <code>PATH</code> builds each employee's path up to the CEO and <code>PATHLENGTH</code> counts how many items the path has, that is, the levels.</p><ul><li class=\"docref\"><strong>Official documentation:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/dax/pathlength-function-dax\">PATHLENGTH function (DAX) - Microsoft Learn</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/dax/understanding-functions-for-parent-child-hierarchies-in-dax\">Functions for parent-child hierarchies in DAX - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Incorrect options:</strong></p><ul><li><strong>Option B — <code>PATHITEM(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1, INTEGER)</code> — Why it is incorrect:</strong> <code>PATHITEM</code> returns the item at a position in the path, not how many levels there are.</li><li><strong>Option C — <code>PATHCONTAINS(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1)</code> — Why it is incorrect:</strong> <code>PATHCONTAINS</code> returns true or false depending on whether the path contains a value.</li><li><strong>Option D — <code>PATH(Employee[EmployeeID], Employee[ParentEmployeeID])</code> — Why it is incorrect:</strong> <code>PATH</code> returns the path text (for example “100|101|103”), not a number.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "PATHLENGTH function (DAX)",
+     "u": "https://learn.microsoft.com/en-us/dax/pathlength-function-dax"
+    },
+    {
+     "t": "Functions for parent-child hierarchies in DAX",
+     "u": "https://learn.microsoft.com/en-us/dax/understanding-functions-for-parent-child-hierarchies-in-dax"
+    }
+   ]
+  },
+  "q334": {
+   "stem": "<p>You are creating a Power BI single-page report. Some users will navigate the report by using a keyboard, and some users will navigate the report by using a screen reader.</p><p>You need to ensure that the users can consume content on a report page in a logical order. What should you configure on the report page?</p>",
+   "options": [
+    "The layer order.",
+    "The X position.",
+    "The bookmark order.",
+    "The tab order."
+   ],
+   "answer": {
+    "correct": "<p><strong>Correct answer:</strong></p><ul><li><strong>Option D:</strong> The tab order.</li></ul><p><strong>Why it is correct:</strong> the tab order defines the sequence in which the keyboard and screen readers go through the objects on the page; it is set in the Selection pane.</p><ul><li class=\"docref\"><strong>Official documentation:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports\">Create accessible reports in Power BI Desktop - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Incorrect options:</strong></p><ul><li><strong>Option A — The layer order. — Why it is incorrect:</strong> the layer order decides which object is in front when they overlap, not the reading order.</li><li><strong>Option B — The X position. — Why it is incorrect:</strong> the X position only places the object horizontally.</li><li><strong>Option C — The bookmark order. — Why it is incorrect:</strong> the bookmark order manages saved states, not navigation within the page.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Create accessible reports in Power BI Desktop",
+     "u": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports"
+    }
+   ]
+  },
+  "q335": {
+   "stem": "<p>You have a Power BI query named Sales that imports the columns shown in the following table.</p><table><thead><tr><th>Name</th><th>Description</th><th>Sample value</th></tr></thead><tbody><tr><td>ID</td><td>A unique value that represents a sale</td><td>10253</td></tr><tr><td>Sale_Date</td><td>Sales date (a column to extract the date of the sale)</td><td>2021-11-23T09:53:00</td></tr><tr><td>Customer_ID</td><td>Represents a unique customer ID number</td><td>13158</td></tr><tr><td>Delivery_Time</td><td>Elapsed delivery time in hours. Can contain null values</td><td>51.52</td></tr><tr><td>Status</td><td>Sales status. Contains only two values: Finished and Canceled</td><td>Finished</td></tr><tr><td>Canceled_Date</td><td>Cancellation date and time. Can contain null values</td><td>2021-11-24T14:11:23</td></tr></tbody></table><p>Users only use the date part of the Sale_Date field. Only rows with a Status of Finished are used in analysis.</p><p>You need to reduce the load times of the query without affecting the analysis. Which two actions achieve this goal? Each correct answer presents a complete solution.</p>",
+   "options": [
+    "Remove the rows in which Sales[Status] has a value of Canceled.",
+    "Remove Sales[Sale_Date].",
+    "Change the data type of Sales[Delivery_Time] to Integer.",
+    "Split Sales[Sale_Date] into separate date and time columns.",
+    "Remove Sales[Canceled_Date]."
+   ],
+   "answer": {
+    "correct": "<p><strong>Correct answers:</strong></p><ul><li><strong>Option A:</strong> Remove the rows in which Sales[Status] has a value of Canceled.</li><li><strong>Option E:</strong> Remove Sales[Canceled_Date].</li></ul><p><strong>Why it is correct:</strong> removing the canceled rows drops data the analysis does not use, and Canceled_Date is only filled for canceled sales, so once those rows are gone the column is unnecessary and can be removed. Both reduce the loaded volume.</p><blockquote><p>⚠️ <strong>Heads-up:</strong> the community votes AE (72%) versus AD (28%). Splitting Sale_Date into date and time and keeping only the date also reduces cardinality, but option D, as written, does not remove the time part. Check it against the linked documentation.</p></blockquote><ul><li class=\"docref\"><strong>Official documentation:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction\">Data reduction techniques for Import modeling - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Incorrect options:</strong></p><ul><li><strong>Option B — Remove Sales[Sale_Date]. — Why it is incorrect:</strong> Sale_Date is needed: users use its date part.</li><li><strong>Option C — Change the data type of Sales[Delivery_Time] to Integer. — Why it is incorrect:</strong> converting to integer loses the decimals (51.52 hours) and would alter the analysis.</li><li><strong>Option D — Split Sales[Sale_Date] into separate date and time columns. — Why it is incorrect:</strong> splitting the column without then removing the time part does not reduce size by itself.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Data reduction techniques for Import modeling",
+     "u": "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction"
+    }
+   ]
   }
  }
 }

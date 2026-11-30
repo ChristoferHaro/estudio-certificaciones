@@ -2,7 +2,7 @@
  "id": "pl-300",
  "name": "Microsoft Power BI PL-300",
  "subtitle": "Data Analyst Associate",
- "source": "PL-300 ExamTopics (8 documentos)",
+ "source": "ExamTopics (14 documentos)",
  "cases": {
   "contoso": {
    "name": "Contoso, Ltd.",
@@ -14312,6 +14312,175 @@
       ]
      ],
      "c": 0
+    }
+   ]
+  },
+  {
+   "id": "q331",
+   "n": 331,
+   "ref": "T2-49",
+   "case": null,
+   "repeat": false,
+   "group": null,
+   "repeatOf": null,
+   "conflict": null,
+   "type": "multi",
+   "topic": "Obtener y preparar datos",
+   "stem": "<p>Usas Power BI Desktop para cargar datos desde una base de datos de Microsoft SQL Server. Mientras esperas a que se carguen los datos, recibes el siguiente error:</p><p><code>ERROR [08001] timeout expired</code></p><p>Debes resolver el error. ¿Qué dos acciones lo consiguen? Cada respuesta correcta presenta una solución completa.</p>",
+   "options": [
+    "Reducir el número de filas y columnas que devuelve cada consulta.",
+    "Dividir las consultas de larga duración en subconjuntos de columnas y usar Power Query para combinar las consultas.",
+    "Usar Power Query para combinar las consultas de larga duración en una sola consulta.",
+    "Deshabilitar el plegado de consultas (query folding) en las consultas de larga duración."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "answer": {
+    "correct": "<p><strong>Respuestas correctas:</strong></p><ul><li><strong>Opción A:</strong> Reducir el número de filas y columnas que devuelve cada consulta.</li><li><strong>Opción B:</strong> Dividir las consultas de larga duración en subconjuntos de columnas y usar Power Query para combinar las consultas.</li></ul><p><strong>Por qué es correcta:</strong> el error de tiempo de espera aparece cuando una consulta tarda más de lo permitido. Pedir menos filas y columnas, o repartir la carga en consultas más pequeñas que luego se combinan, acorta cada consulta y evita el tiempo de espera.</p><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/power-query/connectors/sql-server\">Conector de SQL Server (tiempo de espera de comando) - Microsoft Learn</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/power-query/power-query-folding\">Plegado de consultas en Power Query - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción C — Usar Power Query para combinar las consultas de larga duración en una sola consulta. — Por qué es incorrecta:</strong> juntar las consultas en una sola la hace aún más larga y agrava el tiempo de espera.</li><li><strong>Opción D — Deshabilitar el plegado de consultas (query folding) en las consultas de larga duración. — Por qué es incorrecta:</strong> el plegado de consultas delega el trabajo en el servidor; desactivarlo obliga a Power Query a procesar más datos y empeora el problema.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Conector de SQL Server (tiempo de espera de comando)",
+     "u": "https://learn.microsoft.com/es-es/power-query/connectors/sql-server"
+    },
+    {
+     "t": "Plegado de consultas en Power Query",
+     "u": "https://learn.microsoft.com/es-es/power-query/power-query-folding"
+    }
+   ]
+  },
+  {
+   "id": "q332",
+   "n": 332,
+   "ref": "T2-51",
+   "case": null,
+   "repeat": false,
+   "group": null,
+   "repeatOf": null,
+   "conflict": null,
+   "type": "single",
+   "topic": "Obtener y preparar datos",
+   "stem": "<p>Nota: pregunta de una serie con el mismo escenario; cada una tiene una solución distinta.</p><p>En Power Query Editor, el perfil de datos muestra las columnas IoT GUID, IoT DateTime (p. ej., 21/05/2022 18:59:25) e IoT ID. Las columnas IoT GUID e IoT ID son únicas en cada fila de la consulta.</p><p>Debes analizar los eventos de IoT por hora y día del año, y la solución debe mejorar el rendimiento del conjunto de datos.</p><p><strong>Solución:</strong> quitas la columna IoT GUID y conservas la columna IoT ID.</p><p>¿Cumple esto el objetivo?</p>",
+   "options": [
+    "Sí",
+    "No"
+   ],
+   "correct": [
+    0
+   ],
+   "answer": {
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> Sí</li></ul><p><strong>Por qué es correcta:</strong> el GUID es una cadena larga y única en cada fila (cardinalidad máxima y mucho espacio), mientras que IoT ID es un número que ocupa mucho menos. Quitar el GUID reduce el tamaño del modelo sin afectar al análisis por hora y día, que se hace con IoT DateTime.</p><blockquote><p>⚠️ <strong>Ojo:</strong> el 77 % de la comunidad vota «Sí» y el 23 % «No»: IoT DateTime sigue siendo una columna casi única, y la solución más efectiva de la serie es dividirla en fecha y hora (T2-50). Quitar el GUID mejora el rendimiento, pero no resuelve del todo la cardinalidad. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/power-bi/guidance/import-modeling-data-reduction\">Técnicas de reducción de datos para el modelado de importación - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — No — Por qué es incorrecta:</strong> sí cumple el objetivo: reduce el tamaño del modelo.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Técnicas de reducción de datos para el modelado de importación",
+     "u": "https://learn.microsoft.com/es-es/power-bi/guidance/import-modeling-data-reduction"
+    }
+   ]
+  },
+  {
+   "id": "q333",
+   "n": 333,
+   "ref": "T2-60",
+   "case": null,
+   "repeat": false,
+   "group": null,
+   "repeatOf": null,
+   "conflict": null,
+   "type": "single",
+   "topic": "DAX y cálculos",
+   "stem": "<p>Tienes un modelo de Power BI que contiene una tabla llamada Employee con los datos siguientes.</p><table><thead><tr><th>Name</th><th>EmployeeID</th><th>ParentEmployeeID</th></tr></thead><tbody><tr><td>David</td><td>100</td><td>100</td></tr><tr><td>Simon</td><td>101</td><td>100</td></tr><tr><td>Wenanta</td><td>102</td><td>100</td></tr><tr><td>Conrad</td><td>103</td><td>101</td></tr><tr><td>Priyish</td><td>104</td><td>103</td></tr><tr><td>Sunil</td><td>105</td><td>103</td></tr><tr><td>Pavel</td><td>106</td><td>102</td></tr></tbody></table><p>Cada empleado tiene un gerente, como muestra la columna ParentEmployeeID. Todas las rutas de jerarquía llevan al CEO, en lo más alto de la jerarquía organizativa.</p><p>Debes crear una columna calculada que devuelva el número de niveles que hay entre cada empleado y el CEO. ¿Qué expresión DAX debes usar?</p>",
+   "options": [
+    "<code>PATHLENGTH(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]))</code>",
+    "<code>PATHITEM(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1, INTEGER)</code>",
+    "<code>PATHCONTAINS(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1)</code>",
+    "<code>PATH(Employee[EmployeeID], Employee[ParentEmployeeID])</code>"
+   ],
+   "correct": [
+    0
+   ],
+   "answer": {
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> <code>PATHLENGTH(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]))</code></li></ul><p><strong>Por qué es correcta:</strong> <code>PATH</code> construye la ruta de cada empleado hasta el CEO y <code>PATHLENGTH</code> cuenta cuántos elementos tiene esa ruta, es decir, los niveles.</p><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/dax/pathlength-function-dax\">Función PATHLENGTH (DAX) - Microsoft Learn</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/dax/understanding-functions-for-parent-child-hierarchies-in-dax\">Funciones para jerarquías padre-hijo en DAX - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — <code>PATHITEM(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1, INTEGER)</code> — Por qué es incorrecta:</strong> <code>PATHITEM</code> devuelve el elemento que ocupa una posición de la ruta, no cuántos niveles hay.</li><li><strong>Opción C — <code>PATHCONTAINS(PATH(Employee[EmployeeID], Employee[ParentEmployeeID]), 1)</code> — Por qué es incorrecta:</strong> <code>PATHCONTAINS</code> devuelve verdadero o falso según si la ruta contiene un valor.</li><li><strong>Opción D — <code>PATH(Employee[EmployeeID], Employee[ParentEmployeeID])</code> — Por qué es incorrecta:</strong> <code>PATH</code> devuelve el texto de la ruta (por ejemplo «100|101|103»), no un número.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Función PATHLENGTH (DAX)",
+     "u": "https://learn.microsoft.com/es-es/dax/pathlength-function-dax"
+    },
+    {
+     "t": "Funciones para jerarquías padre-hijo en DAX",
+     "u": "https://learn.microsoft.com/es-es/dax/understanding-functions-for-parent-child-hierarchies-in-dax"
+    }
+   ]
+  },
+  {
+   "id": "q334",
+   "n": 334,
+   "ref": "T3-80",
+   "case": null,
+   "repeat": false,
+   "group": null,
+   "repeatOf": null,
+   "conflict": null,
+   "type": "single",
+   "topic": "Visualización e informes",
+   "stem": "<p>Estás creando un informe de Power BI de una sola página. Algunos usuarios navegarán por el informe con el teclado y otros con un lector de pantalla.</p><p>Debes asegurarte de que los usuarios puedan consumir el contenido de una página del informe en un orden lógico. ¿Qué debes configurar en la página del informe?</p>",
+   "options": [
+    "El orden de capas.",
+    "La posición X.",
+    "El orden de los marcadores.",
+    "El orden de tabulación."
+   ],
+   "correct": [
+    3
+   ],
+   "answer": {
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción D:</strong> El orden de tabulación.</li></ul><p><strong>Por qué es correcta:</strong> el orden de tabulación define la secuencia en que el teclado y los lectores de pantalla recorren los objetos de la página; se ajusta en el panel Selección.</p><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-accessibility-creating-reports\">Crear informes accesibles en Power BI Desktop - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — El orden de capas. — Por qué es incorrecta:</strong> el orden de capas decide qué objeto queda por delante si se solapan, no el orden de lectura.</li><li><strong>Opción B — La posición X. — Por qué es incorrecta:</strong> la posición X solo coloca el objeto en horizontal.</li><li><strong>Opción C — El orden de los marcadores. — Por qué es incorrecta:</strong> el orden de los marcadores gestiona los estados guardados, no la navegación por la página.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Crear informes accesibles en Power BI Desktop",
+     "u": "https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-accessibility-creating-reports"
+    }
+   ]
+  },
+  {
+   "id": "q335",
+   "n": 335,
+   "ref": "VI-T2-4",
+   "case": null,
+   "repeat": false,
+   "group": null,
+   "repeatOf": null,
+   "conflict": null,
+   "type": "multi",
+   "topic": "Obtener y preparar datos",
+   "stem": "<p>Tienes una consulta de Power BI llamada Sales que importa las columnas de la tabla siguiente.</p><table><thead><tr><th>Nombre</th><th>Descripción</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>ID</td><td>Un valor único que representa una venta</td><td>10253</td></tr><tr><td>Sale_Date</td><td>Fecha de la venta (columna para extraer la fecha de la venta)</td><td>2021-11-23T09:53:00</td></tr><tr><td>Customer_ID</td><td>Número único de cliente</td><td>13158</td></tr><tr><td>Delivery_Time</td><td>Tiempo de entrega transcurrido en horas. Puede contener nulos</td><td>51.52</td></tr><tr><td>Status</td><td>Estado de la venta. Solo contiene dos valores: Finished y Canceled</td><td>Finished</td></tr><tr><td>Canceled_Date</td><td>Fecha y hora de cancelación. Puede contener nulos</td><td>2021-11-24T14:11:23</td></tr></tbody></table><p>Los usuarios solo usan la parte de fecha del campo Sale_Date. En el análisis solo se usan las filas con Status igual a Finished.</p><p>Debes reducir los tiempos de carga de la consulta sin afectar al análisis. ¿Qué dos acciones lo consiguen? Cada respuesta correcta presenta una solución completa.</p>",
+   "options": [
+    "Quitar las filas en las que Sales[Status] tiene el valor Canceled.",
+    "Quitar Sales[Sale_Date].",
+    "Cambiar el tipo de datos de Sales[Delivery_Time] a Entero.",
+    "Dividir Sales[Sale_Date] en columnas de fecha y de hora separadas.",
+    "Quitar Sales[Canceled_Date]."
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "answer": {
+    "correct": "<p><strong>Respuestas correctas:</strong></p><ul><li><strong>Opción A:</strong> Quitar las filas en las que Sales[Status] tiene el valor Canceled.</li><li><strong>Opción E:</strong> Quitar Sales[Canceled_Date].</li></ul><p><strong>Por qué es correcta:</strong> quitar las filas canceladas elimina datos que el análisis no usa, y Canceled_Date solo se rellena en las ventas canceladas, así que, una vez fuera esas filas, la columna es innecesaria y se puede quitar. Ambas reducen el volumen cargado.</p><blockquote><p>⚠️ <strong>Ojo:</strong> la comunidad vota AE (72 %) frente a AD (28 %). Dividir Sale_Date en fecha y hora y quedarse solo con la fecha también reduce la cardinalidad, pero la opción D, tal como está escrita, no quita la hora. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://learn.microsoft.com/es-es/power-bi/guidance/import-modeling-data-reduction\">Técnicas de reducción de datos para el modelado de importación - Microsoft Learn</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — Quitar Sales[Sale_Date]. — Por qué es incorrecta:</strong> Sale_Date se necesita: los usuarios usan su parte de fecha.</li><li><strong>Opción C — Cambiar el tipo de datos de Sales[Delivery_Time] a Entero. — Por qué es incorrecta:</strong> convertir a entero pierde los decimales (51,52 horas) y alteraría el análisis.</li><li><strong>Opción D — Dividir Sales[Sale_Date] en columnas de fecha y de hora separadas. — Por qué es incorrecta:</strong> dividir la columna sin quitar después la parte de hora no reduce el tamaño por sí solo.</li></ul>"
+   },
+   "links": [
+    {
+     "t": "Técnicas de reducción de datos para el modelado de importación",
+     "u": "https://learn.microsoft.com/es-es/power-bi/guidance/import-modeling-data-reduction"
     }
    ]
   }

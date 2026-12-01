@@ -53,5 +53,18 @@
   "vendor": "Databricks",
   "code": "Databricks Certified",
   "title": "Data Engineer Associate"
+ },
+ {
+  "id": "dp-900",
+  "name": "Microsoft Azure DP-900",
+  "subtitle": "Azure Data Fundamentals",
+  "file": "data/dp900/questions.json",
+  "questions": 284,
+  "overlay": {
+   "en": "data/dp900/questions.en.json"
+  },
+  "vendor": "Microsoft",
+  "code": "DP-900",
+  "title": "Azure Data Fundamentals"
  }
 ]

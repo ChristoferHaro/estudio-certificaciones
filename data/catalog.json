@@ -46,7 +46,7 @@
   "name": "Databricks Data Engineer Associate",
   "subtitle": "Certified Data Engineer Associate",
   "file": "data/dbx/questions.json",
-  "questions": 335,
+  "questions": 280,
   "overlay": {
    "en": "data/dbx/questions.en.json"
   },

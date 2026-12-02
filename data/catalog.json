@@ -32,7 +32,7 @@
   "name": "Microsoft Power BI PL-300",
   "subtitle": "Data Analyst Associate",
   "file": "data/pl300/questions.json",
-  "questions": 335,
+  "questions": 372,
   "overlay": {
    "en": "data/pl300/questions.en.json"
   },

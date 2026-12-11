@@ -1,0 +1,83 @@
+[
+ {
+  "id": "dp-700",
+  "name": "Microsoft Fabric DP-700",
+  "subtitle": "Data Engineer Associate",
+  "file": "data/dp700/questions.json",
+  "questions": 161,
+  "overlay": {
+   "en": "data/dp700/questions.en.json"
+  },
+  "examCase": 5,
+  "vendor": "Microsoft",
+  "code": "DP-700",
+  "title": "Fabric Data Engineer Associate"
+ },
+ {
+  "id": "dp-600",
+  "name": "Microsoft Fabric DP-600",
+  "subtitle": "Fabric Analytics Engineer Associate",
+  "file": "data/dp600/questions.json",
+  "questions": 223,
+  "overlay": {
+   "en": "data/dp600/questions.en.json"
+  },
+  "examCase": 5,
+  "vendor": "Microsoft",
+  "code": "DP-600",
+  "title": "Fabric Analytics Engineer Associate"
+ },
+ {
+  "id": "pl-300",
+  "name": "Microsoft Power BI PL-300",
+  "subtitle": "Data Analyst Associate",
+  "file": "data/pl300/questions.json",
+  "questions": 372,
+  "overlay": {
+   "en": "data/pl300/questions.en.json"
+  },
+  "examCase": 5,
+  "vendor": "Microsoft",
+  "code": "PL-300",
+  "title": "Power BI Data Analyst Associate"
+ },
+ {
+  "id": "databricks-de-associate",
+  "name": "Databricks Data Engineer Associate",
+  "subtitle": "Certified Data Engineer Associate",
+  "file": "data/dbx/questions.json",
+  "questions": 280,
+  "overlay": {
+   "en": "data/dbx/questions.en.json"
+  },
+  "vendor": "Databricks",
+  "code": "Databricks Certified",
+  "title": "Data Engineer Associate"
+ },
+ {
+  "id": "dp-900",
+  "name": "Microsoft Azure DP-900",
+  "subtitle": "Azure Data Fundamentals",
+  "file": "data/dp900/questions.json",
+  "questions": 284,
+  "overlay": {
+   "en": "data/dp900/questions.en.json"
+  },
+  "vendor": "Microsoft",
+  "code": "DP-900",
+  "title": "Azure Data Fundamentals"
+ },
+ {
+  "id": "snowflake-core-c03",
+  "name": "Snowflake SnowPro Core COF-C03",
+  "subtitle": "SnowPro Core Certification",
+  "file": "data/snowflake/questions.json",
+  "questions": 269,
+  "overlay": {
+   "en": "data/snowflake/questions.en.json"
+  },
+  "vendor": "Snowflake",
+  "code": "COF-C03",
+  "title": "SnowPro Core"
+ }
+]

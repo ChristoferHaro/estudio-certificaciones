@@ -66,5 +66,18 @@
   "vendor": "Microsoft",
   "code": "DP-900",
   "title": "Azure Data Fundamentals"
+ },
+ {
+  "id": "snowflake-core-c03",
+  "name": "Snowflake SnowPro Core COF-C03",
+  "subtitle": "SnowPro Core Certification",
+  "file": "data/snowflake/questions.json",
+  "questions": 269,
+  "overlay": {
+   "en": "data/snowflake/questions.en.json"
+  },
+  "vendor": "Snowflake",
+  "code": "COF-C03",
+  "title": "SnowPro Core"
  }
 ]

@@ -876,7 +876,7 @@
    "repeat": false,
    "group": "g09",
    "repeatOf": null,
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Lakeflow y Medallion",
    "stem": "<p>Un ingeniero de datos y un analista de datos trabajan juntos en un pipeline de datos. El ingeniero trabaja en las capas raw, bronze y silver del pipeline usando Python, y el analista trabaja en la capa gold usando SQL. El origen raw del pipeline es una entrada de streaming. Ahora quieren migrar su pipeline a Delta Live Tables. ¿Cuál de los siguientes cambios habrá que hacer en el pipeline al migrar a Delta Live Tables?</p>",
@@ -884,19 +884,24 @@
     "El pipeline tendrá que escribirse íntegramente en Python",
     "El pipeline tendrá que dejar de usar la arquitectura multi-hop medallion",
     "El pipeline tendrá que escribirse íntegramente en SQL",
-    "El pipeline tendrá que usar un origen batch en lugar de un origen de streaming"
+    "El pipeline tendrá que usar un origen batch en lugar de un origen de streaming",
+    "Ninguno de estos cambios será necesario."
    ],
    "correct": [
-    3
+    4
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción D:</strong> El pipeline tendrá que usar un origen batch en lugar de un origen de streaming</li></ul><p><strong>Por qué es correcta:</strong> Según la clave oficial, es la única opción que implica un cambio. Las otras tres son claramente falsas: DLT admite Python y SQL en un mismo pipeline y encaja con la arquitectura medallion.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave oficial parece dudosa: Delta Live Tables (hoy Lakeflow Spark Declarative Pipelines) admite orígenes de streaming (streaming tables, Auto Loader, Kafka), por lo que no obliga a usar un origen batch. Se mantiene la clave oficial D por ser la única opción que describe un cambio. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/\">Lakeflow Spark Declarative Pipelines</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — El pipeline tendrá que escribirse íntegramente en Python — Por qué es incorrecta:</strong> Falso: DLT admite Python y SQL.</li><li><strong>Opción B — El pipeline tendrá que dejar de usar la arquitectura multi-hop medallion — Por qué es incorrecta:</strong> Falso: DLT está pensado para la arquitectura medallion.</li><li><strong>Opción C — El pipeline tendrá que escribirse íntegramente en SQL — Por qué es incorrecta:</strong> Falso: DLT admite Python y SQL; no hace falta reescribir todo en SQL.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción E:</strong> Ninguno de estos cambios será necesario.</li></ul><p><strong>Por qué es correcta:</strong> Un pipeline de Delta Live Tables (hoy Lakeflow Spark Declarative Pipelines) puede mezclar archivos fuente en Python y SQL, admite orígenes de streaming (streaming tables, Auto Loader, Kafka) y está pensado para la arquitectura medallion. No hace falta ninguno de los cambios de las opciones A–D.</p><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/\">Lakeflow Spark Declarative Pipelines</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/load\">Cargar datos en pipelines</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — El pipeline tendrá que escribirse íntegramente en Python — Por qué es incorrecta:</strong> Falso: DLT admite Python y SQL.</li><li><strong>Opción B — El pipeline tendrá que dejar de usar la arquitectura multi-hop medallion — Por qué es incorrecta:</strong> Falso: DLT está pensado para la arquitectura medallion.</li><li><strong>Opción C — El pipeline tendrá que escribirse íntegramente en SQL — Por qué es incorrecta:</strong> Falso: DLT admite Python y SQL; no hace falta reescribir todo en SQL.</li><li><strong>Opción D — El pipeline tendrá que usar un origen batch en lugar de un origen de streaming — Por qué es incorrecta:</strong> Falso: los pipelines admiten orígenes batch y de streaming, así que la entrada de streaming puede mantenerse (streaming tables).</li></ul>"
    },
    "links": [
     {
      "t": "Lakeflow Spark Declarative Pipelines",
      "u": "https://docs.databricks.com/aws/en/ldp/"
+    },
+    {
+     "t": "Cargar datos en pipelines",
+     "u": "https://docs.databricks.com/aws/en/ldp/load"
     }
    ]
   },
@@ -1244,7 +1249,7 @@
    "repeat": false,
    "group": "g14",
    "repeatOf": null,
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Jobs y DevOps",
    "stem": "<p>Un ingeniero de datos tiene un Job de una sola tarea que se ejecuta cada mañana antes de empezar a trabajar. Tras identificar un problema en los datos de origen, necesita configurar otra tarea que ejecute un nuevo notebook antes de la tarea original.</p><p>¿Cuál de los siguientes enfoques puede utilizar para configurar la nueva tarea?</p>",
@@ -1256,16 +1261,16 @@
     "They can clone the existing task to a new Job and then edit it to run the new notebook."
    ],
    "correct": [
-    2
+    1
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción C:</strong> They can create a new task in the existing Job and then add the original task as a dependency of the new task.</li></ul><p><strong>Por qué es correcta:</strong> Se crea la nueva tarea en el mismo Job y se configura la tarea original para que dependa de ella (campo Depends on). Así la original solo arranca cuando la nueva ha terminado correctamente.</p><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/jobs/configure-task\">Configurar y editar tareas en Jobs</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — They can clone the existing task in the existing Job and update it to run the new notebook. — Por qué es incorrecta:</strong> Clonar la tarea no establece ningún orden; ambas podrían ejecutarse en paralelo.</li><li><strong>Opción B — They can create a new task in the existing Job and then add it as a dependency of the original task. — Por qué es incorrecta:</strong> Esto invierte la dependencia: la nueva tarea esperaría a la original, y se necesita lo contrario.</li><li><strong>Opción D — They can create a new job from scratch and add both tasks to run concurrently. — Por qué es incorrecta:</strong> Un Job nuevo con tareas concurrentes no garantiza que la nueva tarea se ejecute antes.</li><li><strong>Opción E — They can clone the existing task to a new Job and then edit it to run the new notebook. — Por qué es incorrecta:</strong> Clonar la tarea a otro Job la separa del Job original, sin dependencia entre ellas.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción B:</strong> They can create a new task in the existing Job and then add it as a dependency of the original task.</li></ul><p><strong>Por qué es correcta:</strong> La dependencia se define en el campo «Depends on» de la tarea que debe esperar. Para que el nuevo notebook se ejecute antes, se crea la nueva tarea en el mismo Job y se añade como dependencia de la tarea original: así la original solo arranca cuando la nueva ha terminado. Databricks ejecuta las tareas upstream antes que las downstream.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave del banco indica la opción C, pero según la documentación la correcta es la B: «añadir X como dependencia de Y» significa que Y espera a X. Ten en cuenta que, al crear una tarea nueva con otra seleccionada en el grafo, la interfaz configura por defecto la dependencia en sentido contrario; hay que abrir la tarea original y añadir la nueva en su «Depends on». Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/jobs/run-if\">Configurar dependencias de tareas</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — They can clone the existing task in the existing Job and update it to run the new notebook. — Por qué es incorrecta:</strong> Clonar la tarea solo duplica su configuración; no establece ningún orden y ambas podrían ejecutarse en paralelo.</li><li><strong>Opción C — They can create a new task in the existing Job and then add the original task as a dependency of the new task. — Por qué es incorrecta:</strong> Invierte el orden: la original se ejecutaría primero y la nueva después, y se pide lo contrario.</li><li><strong>Opción D — They can create a new job from scratch and add both tasks to run concurrently. — Por qué es incorrecta:</strong> No hace falta crear un Job nuevo, y ejecutar ambas tareas de forma concurrente no garantiza que la nueva termine antes.</li><li><strong>Opción E — They can clone the existing task to a new Job and then edit it to run the new notebook. — Por qué es incorrecta:</strong> Clonar la tarea a otro Job la separa del Job original, sin dependencia entre ellas.</li></ul>"
    },
    "links": [
     {
-     "t": "Configurar y editar tareas en Jobs",
-     "u": "https://docs.databricks.com/aws/en/jobs/configure-task"
+     "t": "Configurar dependencias de tareas",
+     "u": "https://docs.databricks.com/aws/en/jobs/run-if"
     }
    ]
   },
@@ -2189,7 +2194,7 @@
    "repeat": true,
    "group": "g09",
    "repeatOf": "d026",
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Lakeflow y Medallion",
    "stem": "<p>Un ingeniero de datos y analistas de datos trabajan juntos en un pipeline. El ingeniero trabaja en las capas raw, bronze y silver con Python y el analista en la capa gold con SQL. La fuente raw del pipeline es una entrada de streaming. Ahora quieren migrar su pipeline a Delta Live Tables.</p><p>¿Cuál de los siguientes cambios será necesario al migrar a Delta Live Tables?</p>",
@@ -2752,7 +2757,7 @@
    "repeat": false,
    "group": "g29",
    "repeatOf": null,
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Lakeflow y Medallion",
    "stem": "<p>¿Cuál de las siguientes afirmaciones sobre la relación entre las tablas Silver y las tablas Bronze es siempre verdadera?</p>",
@@ -4002,13 +4007,17 @@
     "Checkpointing e Idempotent Sinks"
    ],
    "correct": [
-    3
+    0
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción D:</strong> Checkpointing e Idempotent Sinks</li></ul><p><strong>Por qué es correcta:</strong> El checkpointing guarda el progreso (offsets de cada micro-lote) de la consulta y, junto con sumideros idempotentes, permite recuperarse de fallos sin duplicar resultados. Esta es la clave oficial del banco.</p><blockquote><p>⚠️ <strong>Ojo:</strong> Según la documentación de Structured Streaming, los offsets de cada trigger se registran con checkpointing y write-ahead logs; las fuentes reproducibles y los sumideros idempotentes aportan la garantía exactly-once. La opción A describe mejor la pregunta literal, pero se mantiene la clave oficial (D). Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/structured-streaming/\">Structured Streaming</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — Checkpointing y Write-ahead Logs — Por qué es incorrecta:</strong> Checkpointing y write-ahead logs es la descripción literal del mecanismo de registro de offsets, pero el banco no la considera la respuesta.</li><li><strong>Opción B — Replayable Sources e Idempotent Sinks — Por qué es incorrecta:</strong> Fuentes reproducibles y sumideros idempotentes son los requisitos para garantizar exactly-once, pero no lo que registra los offsets.</li><li><strong>Opción C — Write-ahead Logs e Idempotent Sinks — Por qué es incorrecta:</strong> Los write-ahead logs solos no completan el mecanismo según el banco; falta el checkpointing.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> Checkpointing y Write-ahead Logs</li></ul><p><strong>Por qué es correcta:</strong> Structured Streaming usa checkpointing y write-ahead logs para registrar el rango de offsets de los datos que procesa en cada trigger. Si hay un fallo, al reiniciar lee esa información del checkpoint para saber exactamente dónde se quedó y reprocesar el micro-lote incompleto. Según la documentación de Databricks, los checkpoints y los write-ahead logs trabajan juntos para dar las garantías de procesamiento.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave del banco indica la opción D (Checkpointing e Idempotent Sinks), pero la pregunta pide qué <em>registra el rango de offsets en cada trigger</em>, y eso lo hacen el checkpointing y los write-ahead logs. Los sumideros idempotentes (junto con fuentes reproducibles) son lo que hace falta para el exactly-once de extremo a extremo, pero no registran offsets. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/structured-streaming/checkpoints\">Checkpoints de Structured Streaming</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/structured-streaming/\">Structured Streaming</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — Replayable Sources e Idempotent Sinks — Por qué es incorrecta:</strong> Fuentes reproducibles y sumideros idempotentes son los requisitos adicionales para lograr exactly-once de extremo a extremo, pero no son el mecanismo que registra los offsets de cada trigger.</li><li><strong>Opción C — Write-ahead Logs e Idempotent Sinks — Por qué es incorrecta:</strong> Los sumideros idempotentes evitan duplicados al escribir la salida, pero no registran los offsets de entrada.</li><li><strong>Opción D — Checkpointing e Idempotent Sinks — Por qué es incorrecta:</strong> El checkpointing sí guarda los offsets, pero los sumideros idempotentes se ocupan de no duplicar la salida en el destino; el registro de offsets por trigger corresponde a checkpointing y write-ahead logs. (Es la clave del banco, pero no encaja con lo que se pregunta.)</li></ul>"
    },
    "links": [
+    {
+     "t": "Checkpoints de Structured Streaming",
+     "u": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints"
+    },
     {
      "t": "Structured Streaming",
      "u": "https://docs.databricks.com/aws/en/structured-streaming/"
@@ -4187,7 +4196,7 @@
    "repeat": true,
    "group": "g29",
    "repeatOf": "d081",
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Lakeflow y Medallion",
    "stem": "<p>¿Qué afirmación sobre la relación entre las tablas Silver y las tablas Bronze es siempre cierta?</p>",
@@ -4195,14 +4204,15 @@
     "Las tablas Silver contienen una vista menos refinada y menos limpia de los datos que los datos Bronze.",
     "Las tablas Silver contienen agregados mientras que los datos Bronze no están agregados.",
     "Las tablas Silver contienen más datos que las tablas Bronze.",
-    "Las tablas Silver contienen menos datos que las tablas Bronze."
+    "Las tablas Silver contienen menos datos que las tablas Bronze.",
+    "Las tablas Silver contienen una vista más refinada y más limpia de los datos que las tablas Bronze."
    ],
    "correct": [
-    3
+    4
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción D:</strong> Las tablas Silver contienen menos datos que las tablas Bronze.</li></ul><p><strong>Por qué es correcta:</strong> Bronze guarda los datos en bruto tal como llegan, y Silver los limpia, filtra y valida, por lo que normalmente contiene un subconjunto de los registros de Bronze. Esa es la respuesta oficial del banco.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La documentación de la arquitectura medallion no afirma que Silver tenga siempre menos datos que Bronze (p. ej. un enriquecimiento o un join puede aumentar filas o columnas). Se mantiene la clave oficial (D). Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/lakehouse/medallion\">Arquitectura medallion</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — Las tablas Silver contienen una vista menos refinada y menos limpia de los datos que los datos Bronze. — Por qué es incorrecta:</strong> Silver está más refinado y limpio que Bronze, no menos.</li><li><strong>Opción B — Las tablas Silver contienen agregados mientras que los datos Bronze no están agregados. — Por qué es incorrecta:</strong> Las agregaciones son típicas de Gold, no de Silver.</li><li><strong>Opción C — Las tablas Silver contienen más datos que las tablas Bronze. — Por qué es incorrecta:</strong> Silver parte de Bronze y suele filtrar o depurar registros, por lo que no suele tener más datos.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción E:</strong> Las tablas Silver contienen una vista más refinada y más limpia de los datos que las tablas Bronze.</li></ul><p><strong>Por qué es correcta:</strong> En la arquitectura medallion, Bronze guarda los datos en bruto tal como llegan de los orígenes, y Silver los valida, limpia, deduplica y conforma. Por eso lo único que se cumple siempre es que Silver ofrece una vista más refinada y limpia que Bronze.</p><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/lakehouse/medallion\">Arquitectura medallion</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — Las tablas Silver contienen una vista menos refinada y menos limpia de los datos que los datos Bronze. — Por qué es incorrecta:</strong> Invierte la progresión medallion: Bronze es lo más crudo y Silver aplica reglas de calidad para refinarlo.</li><li><strong>Opción B — Las tablas Silver contienen agregados mientras que los datos Bronze no están agregados. — Por qué es incorrecta:</strong> Las agregaciones de negocio son típicas de Gold; Silver suele conservar registros granulares.</li><li><strong>Opción C — Las tablas Silver contienen más datos que las tablas Bronze. — Por qué es incorrecta:</strong> El volumen no está garantizado: Silver suele tener menos filas al descartar registros inválidos o duplicados.</li><li><strong>Opción D — Las tablas Silver contienen menos datos que las tablas Bronze. — Por qué es incorrecta:</strong> Fíjate en «siempre»: Silver suele tener menos filas por el filtrado, pero no siempre; un join de enriquecimiento o un explode de arrays/JSON puede dar más filas o columnas que Bronze.</li></ul>"
    },
    "links": [
     {
@@ -4327,7 +4337,7 @@
    "repeat": true,
    "group": "g14",
    "repeatOf": "d037",
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Jobs y DevOps",
    "stem": "<p>Un ingeniero de datos tiene un Job de una sola tarea que se ejecuta cada mañana antes de que empiece a trabajar. Tras identificar un problema en los datos de origen, necesita configurar otra tarea que ejecute un nuevo notebook antes de la tarea original. ¿Qué enfoque puede usar para configurar la nueva tarea?</p>",
@@ -5416,20 +5426,20 @@
     "<pre>CREATE OR REPLACE STREAMING TABLE orders_valid\n(\n  FILTER (order_datetime IS NOT NULL)\n)\nAS SELECT * FROM STREAM(orders_raw);</pre>"
    ],
    "correct": [
-    2
+    0
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción C:</strong> <pre>CREATE OR REFRESH STREAMING TABLE orders_valid\nAS\nSELECT *\nFROM STREAM(orders_raw)\nWHERE order_datetime IS NOT NULL;</pre></li></ul><p><strong>Por qué es correcta:</strong> Se define la tabla de streaming con CREATE OR REFRESH STREAMING TABLE, se lee la fuente como flujo con STREAM(orders_raw) y se filtra con WHERE order_datetime IS NOT NULL. Es la opción de la clave oficial, sintácticamente válida y que cumple el filtrado pedido. FILTER no es una cláusula válida y B lee la fuente sin STREAM.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La opción A (expectativa con ON VIOLATION DROP ROW sobre STREAM orders_raw) también parece válida según la documentación actual de expectativas y descartaría las filas con NULL; se mantiene la clave oficial C. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables\">Tablas de streaming</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/expectations\">Expectativas (calidad de datos)</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — CREATE OR REFRESH STREAMING TABLE orders_valid( CONSTRAINT valid_date EXPECT (order_datetime IS NOT NULL) ON VIOLATION DROP ROW ) AS SELE… — Por qué es incorrecta:</strong> Usa una expectativa (EXPECT ... DROP ROW) que también descartaría filas, pero la clave oficial es el filtrado explícito con WHERE; no es la opción esperada.</li><li><strong>Opción B — CREATE OR REFRESH STREAMING TABLE orders_valid ( CONSTRAINT valid_date EXPECT (order_datetime IS NOT NULL) ON VIOLATION DROP ROW ) AS SEL… — Por qué es incorrecta:</strong> Lee orders_raw sin STREAM(), es decir, como lectura batch, en lugar de leer la tabla de streaming de forma incremental.</li><li><strong>Opción D — CREATE OR REPLACE STREAMING TABLE orders_valid ( FILTER (order_datetime IS NOT NULL) ) AS SELECT * FROM STREAM(orders_raw); — Por qué es incorrecta:</strong> FILTER no es una cláusula válida dentro de la definición de la tabla; para filtrar se usa WHERE en la consulta o una expectativa.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> <pre>CREATE OR REFRESH STREAMING TABLE orders_valid(\n  CONSTRAINT valid_date\n  EXPECT (order_datetime IS NOT NULL)\n  ON VIOLATION DROP ROW\n)\nAS SELECT * FROM STREAM orders_raw;</pre></li></ul><p><strong>Por qué es correcta:</strong> En un pipeline declarativo (DLT / Lakeflow) la forma idiomática de descartar filas inválidas es una expectativa: <code>CONSTRAINT nombre EXPECT (condición) ON VIOLATION DROP ROW</code>, que elimina las filas con <code>order_datetime</code> nulo y además registra cuántas se descartan en las métricas de calidad y el event log. La fuente se lee como flujo con <code>STREAM</code> (con o sin paréntesis), que es lo que exige una tabla de streaming.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave del banco indica la opción C (filtrar con <code>WHERE</code>). C también es sintácticamente válida y descarta los nulos, pero no deja constancia de los registros descartados; la documentación presenta las expectativas con <code>ON VIOLATION DROP ROW</code> como el mecanismo propio para filtrar datos inválidos, por eso se da por correcta la A. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/expectations\">Expectativas (calidad de datos)</a> | <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/ldp/developer/sql-dev\">Desarrollar pipelines con SQL</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — <code>CONSTRAINT … EXPECT … DROP ROW</code> con <code>AS SELECT * FROM orders_raw</code> — Por qué es incorrecta:</strong> Lee <code>orders_raw</code> sin <code>STREAM</code>, es decir, como origen batch; una tabla de streaming debe leer su fuente con semántica de streaming.</li><li><strong>Opción C — <code>… FROM STREAM(orders_raw) WHERE order_datetime IS NOT NULL</code> — Por qué es incorrecta:</strong> Filtra bien, pero descarta las filas «en silencio»: no usa una expectativa, así que no se registran las métricas de calidad de datos. Es la clave del banco, pero no el mecanismo propio de DLT para esto.</li><li><strong>Opción D — <code>CREATE OR REPLACE STREAMING TABLE … ( FILTER (…) )</code> — Por qué es incorrecta:</strong> <code>FILTER</code> no es una cláusula válida en la definición de la tabla, y la sintaxis de las tablas de streaming usa <code>CREATE OR REFRESH</code>, no <code>CREATE OR REPLACE</code>.</li></ul>"
    },
    "links": [
     {
-     "t": "Tablas de streaming",
-     "u": "https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables"
-    },
-    {
      "t": "Expectativas (calidad de datos)",
      "u": "https://docs.databricks.com/aws/en/ldp/expectations"
+    },
+    {
+     "t": "Desarrollar pipelines con SQL",
+     "u": "https://docs.databricks.com/aws/en/ldp/developer/sql-dev"
     }
    ]
   },
@@ -5893,7 +5903,7 @@
    "repeat": false,
    "group": "g33",
    "repeatOf": null,
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Jobs y DevOps",
    "stem": "<p>Un workflow de Databricks de una sola tarea falla en su última tarea por un error en un notebook. El ingeniero de datos corrige el error en el notebook. ¿Qué debe hacer para volver a ejecutar el workflow?</p>",
@@ -5904,11 +5914,11 @@
     "Cambiar el clúster"
    ],
    "correct": [
-    1
+    0
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción B:</strong> Volver a ejecutar el pipeline (Rerun the pipeline)</li></ul><p><strong>Por qué es correcta:</strong> Al ser un workflow de una sola tarea, no hay tareas previas exitosas que conservar, así que basta con volver a ejecutar el pipeline completo con la corrección aplicada. Reiniciar o cambiar el clúster no relanza la ejecución.</p><blockquote><p>⚠️ <strong>Ojo:</strong> Según la documentación actual, Repair run también está disponible para jobs de una sola tarea fallida y reejecutaría esa tarea; la clave oficial es B. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/jobs/repair-job-failures\">Reparar ejecuciones de jobs fallidas</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — Reparar la tarea (Repair the task) — Por qué es incorrecta:</strong> Repair se usa en workflows de varias tareas para reejecutar solo las fallidas; la clave oficial para una sola tarea es reejecutar el pipeline.</li><li><strong>Opción C — Reiniciar el clúster — Por qué es incorrecta:</strong> Reiniciar el clúster no relanza el job.</li><li><strong>Opción D — Cambiar el clúster — Por qué es incorrecta:</strong> Cambiar de clúster no relanza el job.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> Reparar la tarea (Repair the task)</li></ul><p><strong>Por qué es correcta:</strong> Cuando falla una tarea de un workflow (Job) y ya se ha corregido el error en el notebook, se usa <strong>Repair run</strong>: vuelve a ejecutar las tareas fallidas (y las dependientes) dentro de la misma ejecución original, con la configuración actual del job y de la tarea, es decir, con el notebook ya corregido. En un workflow de una sola tarea basta con reparar esa tarea.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave del banco indica la opción B (Rerun the pipeline), pero la pregunta habla de un workflow de Databricks (un Job), no de un pipeline de DLT, y la documentación describe Repair run como la forma de reejecutar tareas fallidas. Por eso se da por correcta la A. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/jobs/repair-job-failures\">Reparar ejecuciones de jobs fallidas</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — Volver a ejecutar el pipeline (Rerun the pipeline) — Por qué es incorrecta:</strong> «Pipeline» es la terminología de los pipelines declarativos (DLT / Lakeflow); aquí se trata de un workflow (Job), cuyas tareas fallidas se recuperan con Repair run. (Es la clave del banco, pero no encaja con lo que describe el enunciado.)</li><li><strong>Opción C — Reiniciar el clúster — Por qué es incorrecta:</strong> El fallo se debía a un error de código en el notebook, no al clúster; reiniciarlo no vuelve a lanzar la ejecución del workflow.</li><li><strong>Opción D — Cambiar el clúster — Por qué es incorrecta:</strong> Cambiar de clúster no corrige ni relanza nada: la causa era el código del notebook, que ya está corregido.</li></ul>"
    },
    "links": [
     {
@@ -6600,15 +6610,19 @@
     "Compartir los datos mediante URLs prefirmadas sin monitorear los costes de egreso"
    ],
    "correct": [
-    2
+    0
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción C:</strong> Usar Delta Sharing sin ninguna configuración adicional</li></ul><p><strong>Por qué es correcta:</strong> Delta Sharing es el protocolo abierto y seguro para compartir entre nubes y plataformas sin copiar los datos, y es la solución de compartición que pide el enunciado según la clave oficial.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave oficial es C, pero la documentación de Delta Sharing indica que compartir entre nubes genera costes de egreso y que, para evitarlos, se puede replicar los datos a Cloudflare R2 (sin tarifas de egreso) o a almacenamiento en la región del destinatario. Delta Sharing por sí solo no elimina el egreso. Se mantiene la clave oficial. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/opensharing/\">Delta Sharing</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — Migrar el conjunto de datos a almacenamiento de objetos Cloudflare R2 antes de compartirlo — Por qué es incorrecta:</strong> Migrar los datos a R2 implica mover y duplicar el conjunto de datos y no es la compartición estándar de Databricks.</li><li><strong>Opción B — Configurar una conexión VPN entre AWS y Azure para una compartición más rápida — Por qué es incorrecta:</strong> Una VPN mejora la conectividad, no reduce el egreso.</li><li><strong>Opción D — Compartir los datos mediante URLs prefirmadas sin monitorear los costes de egreso — Por qué es incorrecta:</strong> Las URLs prefirmadas sin monitoreo no reducen costes; el egreso sigue facturándose.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> Migrar el conjunto de datos a almacenamiento de objetos Cloudflare R2 antes de compartirlo</li></ul><p><strong>Por qué es correcta:</strong> Delta Sharing no requiere replicar datos, pero el proveedor de nube puede cobrar egreso al compartir entre nubes o regiones. Cloudflare R2 no cobra egreso, así que replicar o migrar a R2 los datos que compartes permite compartirlos entre AWS y Azure sin esas tarifas.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave del banco era C, pero según la documentación Delta Sharing por sí solo no elimina el egreso entre nubes; la estrategia que lo evita es usar R2. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/opensharing/manage-egress\">Monitor and manage OpenSharing egress costs</a></li><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/opensharing/\">Delta Sharing (OpenSharing)</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — Configurar una conexión VPN entre AWS y Azure para una compartición más rápida — Por qué es incorrecta:</strong> Una VPN mejora la conectividad, pero no elimina las tarifas de egreso entre nubes.</li><li><strong>Opción C — Usar Delta Sharing sin ninguna configuración adicional — Por qué es incorrecta:</strong> Delta Sharing evita copiar datos, pero al compartir entre nubes el proveedor sigue pagando egreso; sin configuración adicional (p. ej. R2) no se reduce.</li><li><strong>Opción D — Compartir los datos mediante URLs prefirmadas sin monitorear los costes de egreso — Por qué es incorrecta:</strong> Las URLs prefirmadas sin monitorear no reducen costes; el egreso se sigue facturando.</li></ul>"
    },
    "links": [
     {
-     "t": "Delta Sharing",
+     "t": "Monitor and manage OpenSharing egress costs",
+     "u": "https://docs.databricks.com/aws/en/opensharing/manage-egress"
+    },
+    {
+     "t": "Delta Sharing (OpenSharing)",
      "u": "https://docs.databricks.com/aws/en/opensharing/"
     }
    ]
@@ -6917,7 +6931,7 @@
    "repeat": true,
    "group": "g33",
    "repeatOf": "d175",
-   "conflict": true,
+   "conflict": false,
    "type": "single",
    "topic": "Jobs y DevOps",
    "stem": "<p>Un workflow de Databricks de una sola tarea falla por un error en un notebook. El ingeniero de datos corrige el error en el notebook. ¿Qué debe hacer el ingeniero para volver a ejecutar el workflow?</p>",
@@ -6928,11 +6942,11 @@
     "Cambiar el clúster"
    ],
    "correct": [
-    0
+    1
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> Reparar la tarea (Repair the task)</li></ul><p><strong>Por qué es correcta:</strong> La función de reparación de Databricks Jobs vuelve a ejecutar solo las tareas fallidas (y sus dependientes) sin repetir las exitosas. Con una sola tarea, reparar esa tarea es la acción correcta; no hace falta tocar el clúster.</p><blockquote><p>⚠️ <strong>Ojo:</strong> En la documentación actual la acción se llama \"Repair run\" (reparar ejecución) y reejecuta las tareas fallidas; la opción B coincide más con esa terminología. Se mantiene la clave oficial (A). Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/jobs/repair-job-failures\">Reparar fallos de jobs</a></li></ul>",
-    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — Reparar la ejecución (Repair the run) — Por qué es incorrecta:</strong> Según la clave oficial no es la opción; en la UI el botón se llama \"Repair run\" y reejecuta las tareas fallidas, pero la respuesta esperada es reparar la tarea.</li><li><strong>Opción C — Reiniciar el clúster — Por qué es incorrecta:</strong> El fallo está en el notebook, no en el clúster.</li><li><strong>Opción D — Cambiar el clúster — Por qué es incorrecta:</strong> Cambiar el clúster no corrige ni reejecuta nada.</li></ul>"
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción B:</strong> Reparar la ejecución (Repair the run)</li></ul><p><strong>Por qué es correcta:</strong> Cuando falla una tarea de un workflow (Job) y ya se ha corregido el error en el notebook, la acción de Databricks es <strong>Repair run</strong> (reparar la ejecución): vuelve a ejecutar las tareas fallidas (y las dependientes) dentro de la misma ejecución original, con la configuración actual del job y de la tarea, es decir, con el notebook corregido. En un workflow de una sola tarea basta con reparar la ejecución.</p><blockquote><p>⚠️ <strong>Ojo:</strong> La clave del banco indica la opción A (Repair the task), pero el nombre que usa la documentación para esta acción es «Repair run» (reparar la ejecución), que es la opción B. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/jobs/repair-job-failures\">Reparar fallos de jobs</a></li></ul>",
+    "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción A — Reparar la tarea (Repair the task) — Por qué es incorrecta:</strong> Es la clave del banco, pero la acción de la documentación se aplica a la ejecución («Repair run»), que reejecuta las tareas fallidas y sus dependientes; con las dos opciones delante, la terminología oficial es la B.</li><li><strong>Opción C — Reiniciar el clúster — Por qué es incorrecta:</strong> El fallo estaba en el código del notebook, no en el clúster; reiniciarlo no vuelve a lanzar la ejecución del workflow.</li><li><strong>Opción D — Cambiar el clúster — Por qué es incorrecta:</strong> Cambiar el clúster no corrige ni reejecuta nada: la causa era el notebook, que ya está corregido.</li></ul>"
    },
    "links": [
     {
@@ -7728,7 +7742,7 @@
    "topic": "Gobierno y compartición",
    "stem": "<p>Un ingeniero de datos necesita aplicar seguridad a nivel de fila sobre main.secure.events(region STRING, event_id STRING). Los miembros del grupo de cuenta all_regions deben ver todas las filas. El resto de usuarios debe ver solo las filas donde region = 'EU'.</p><p>¿Qué secuencia de SQL cumple el requisito?</p>",
    "options": [
-    "<pre>CREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');</pre>",
+    "<pre>CREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');\n\nALTER TABLE main.secure.events\nSET ROW FILTER main.secure.region_filter ON (region);</pre>",
     "<pre>ALTER TABLE main.secure.events\nSET ROW FILTER main.secure.region_filter ON (region);\nCREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');</pre>",
     "<pre>ALTER VIEW main.secure.events\nSET ROW FILTER main.secure.region_filter ON (region);\nCREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');</pre>",
     "<pre>ALTER TABLE main.secure.events\nALTER COLUMN region\nSET MASK main.secure.region_filter;\nCREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');\n\nALTER TABLE main.secure.events\nSET ROW FILTER main.secure.region_filter USING COLUMNS (region);</pre>"
@@ -7737,7 +7751,7 @@
     0
    ],
    "answer": {
-    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> <pre>CREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');</pre></li></ul><p><strong>Por qué es correcta:</strong> La seguridad a nivel de fila se implementa con una función SQL (UDF) booleana que usa is_account_group_member() y se asocia a la tabla con un row filter. La función debe crearse y el filtro asignarse con ALTER TABLE ... SET ROW FILTER ... ON (region); la opción A es la que la clave oficial da por válida.</p><blockquote><p>⚠️ <strong>Ojo:</strong> En la imagen del banco la opción A solo muestra CREATE FUNCTION, sin la sentencia ALTER TABLE ... SET ROW FILTER que asigna el filtro; según la documentación, sin ella no se aplica ningún filtro. B asigna el filtro antes de crear la función y D usa SET MASK de forma errónea. Se mantiene la clave oficial A, que parece ser la secuencia prevista aunque la imagen esté incompleta. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/\">Filtros de fila y máscaras de columna</a></li></ul>",
+    "correct": "<p><strong>Respuesta correcta:</strong></p><ul><li><strong>Opción A:</strong> <pre>CREATE FUNCTION main.secure.region_filter(region STRING)\nRETURN IF(is_account_group_member('all_regions'), true, region = 'EU');\n\nALTER TABLE main.secure.events\nSET ROW FILTER main.secure.region_filter ON (region);</pre></li></ul><p><strong>Por qué es correcta:</strong> La seguridad a nivel de fila se implementa con una función SQL (UDF) booleana que usa is_account_group_member() y se asocia a la tabla con un row filter. La función debe crearse y el filtro asignarse con ALTER TABLE ... SET ROW FILTER ... ON (region); la opción A es la que la clave oficial da por válida.</p><blockquote><p>⚠️ <strong>Ojo:</strong> En el banco la opción A aparece cortada: solo muestra CREATE FUNCTION y le falta ALTER TABLE ... SET ROW FILTER, sin la cual no se aplica ningún filtro. Se ha completado con esa segunda sentencia; así es la secuencia correcta según la documentación. Contrástalo con la documentación oficial enlazada.</p></blockquote><ul><li class=\"docref\"><strong>Documentación oficial:</strong> <a target=\"_blank\" rel=\"noopener\" href=\"https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/\">Filtros de fila y máscaras de columna</a></li></ul>",
     "incorrect": "<p><strong>Opciones incorrectas:</strong></p><ul><li><strong>Opción B — ALTER TABLE main.secure.events SET ROW FILTER main.secure.region_filter ON (region); CREATE FUNCTION main.secure.region_filter(region STR… — Por qué es incorrecta:</strong> Intenta asignar el filtro antes de crear la función (la función aún no existe), por lo que fallaría.</li><li><strong>Opción C — ALTER VIEW main.secure.events SET ROW FILTER main.secure.region_filter ON (region); CREATE FUNCTION main.secure.region_filter(region STRI… — Por qué es incorrecta:</strong> ALTER VIEW no admite SET ROW FILTER; los row filters se aplican a tablas, no a vistas.</li><li><strong>Opción D — ALTER TABLE main.secure.events ALTER COLUMN region SET MASK main.secure.region_filter; CREATE FUNCTION main.secure.region_filter(region S… — Por qué es incorrecta:</strong> Mezcla una máscara de columna (SET MASK) con la función de filtro; una función booleana no es una máscara válida y la secuencia fallaría.</li></ul>"
    },
    "links": [

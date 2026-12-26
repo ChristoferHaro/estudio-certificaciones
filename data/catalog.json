@@ -11,7 +11,34 @@
   "examCase": 5,
   "vendor": "Microsoft",
   "code": "DP-700",
-  "title": "Fabric Data Engineer Associate"
+  "title": "Fabric Data Engineer Associate",
+  "exam": {
+   "n": 50,
+   "min": 120,
+   "series": [
+    [
+     "q039",
+     "q040",
+     "q041",
+     "q042"
+    ],
+    [
+     "q057",
+     "q058",
+     "q059",
+     "q060"
+    ],
+    [
+     "q070",
+     "q071",
+     "q072",
+     "q130"
+    ]
+   ],
+   "seriesSkip": [
+    "q154"
+   ]
+  }
  },
  {
   "id": "dp-600",
@@ -25,7 +52,34 @@
   "examCase": 5,
   "vendor": "Microsoft",
   "code": "DP-600",
-  "title": "Fabric Analytics Engineer Associate"
+  "title": "Fabric Analytics Engineer Associate",
+  "exam": {
+   "n": 50,
+   "min": 120,
+   "series": [
+    [
+     "q054",
+     "q055",
+     "q056"
+    ],
+    [
+     "q057",
+     "q058",
+     "q059"
+    ],
+    [
+     "q107",
+     "q108",
+     "q109"
+    ]
+   ],
+   "seriesSkip": [
+    "q105",
+    "q106",
+    "q113",
+    "q118"
+   ]
+  }
  },
  {
   "id": "pl-300",
@@ -52,7 +106,11 @@
   },
   "vendor": "Databricks",
   "code": "Databricks Certified",
-  "title": "Data Engineer Associate"
+  "title": "Data Engineer Associate",
+  "exam": {
+   "n": 55,
+   "min": 90
+  }
  },
  {
   "id": "dp-900",

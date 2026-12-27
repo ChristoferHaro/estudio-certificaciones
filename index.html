@@ -136,7 +136,7 @@ function home(){stop();view='home';side();const ids=Object.keys(S.ans).filter(i=
 let BF={st:'',tp:'',cs:'',ty:'',rp:'',q:''};
 function stOf(q){const a=A(q.id);return !a?'new':due(q.id)?'due':a.last?'ok':'bad'}
 const STL={new:'Sin practicar',due:'Pendiente de repaso',ok:'Acertada',bad:'Con algún error'};
-function bankList(){return Q.filter(q=>{const s=stOf(q.id);
+function bankList(){return Q.filter(q=>{const s=stOf(q);
   if(BF.st==='fav'?!S.favs.includes(q.id):BF.st&&s!==BF.st)return false;
   if(BF.tp&&q.topic!==BF.tp)return false;
   if(BF.cs==='none'?q.case:BF.cs&&q.case!==BF.cs)return false;
@@ -144,7 +144,7 @@ function bankList(){return Q.filter(q=>{const s=stOf(q.id);
   if(BF.rp==='rep'?!q.group:BF.rp==='diff'?!q.conflict:BF.rp==='uniq'&&q.group)return false;
   if(BF.q){const x=BF.q.toLowerCase().trim();if(!(String(q.n)===x||('#'+q.n)===x||(plain(q.stem)+' '+q.options.map(plain).join(' ')+' '+t(q.topic)).toLowerCase().includes(x)))return false}
   return true})}
-function qRow(q){const s=stOf(q.id),cs=q.case&&P.cases[q.case];
+function qRow(q){const s=stOf(q),cs=q.case&&P.cases[q.case];
   return`<div class="card qrow"><div class="qh"><b>${t('Pregunta')} ${q.n}</b><span class="tag">${esc(t(q.topic))}</span><span class="tag ${s==='bad'?'w':''}">${t(STL[s])}</span><span class="tag">${t(TYPE[q.type])}</span>${cs?`<span class="tag">${t('Caso de estudio')} · ${esc(cs.name)}</span>`:''}${q.group?`<span class="tag w">${t('Repetida')}</span>`:''}${q.conflict?`<span class="tag w">${t('respuesta distinta')}</span>`:''}${S.favs.includes(q.id)?'<span class="tag">★</span>':''}</div><p class="mut">${esc(plain(q.stem).slice(0,170))}…</p><div class="row"><button data-s="${q.id}">${t('Practicar')}</button></div></div>`}
 function bank(){stop();view='bank';side();
   const topics=[...new Set(Q.map(q=>q.topic))].sort(),cases=Object.entries(P.cases||{});
